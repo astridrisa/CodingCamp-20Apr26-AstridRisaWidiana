@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Life Dashboard ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+  <div class="noise"></div>
+
+  <button id="darkModeToggle"><span id="themeIcon">☀️</span></button>
+
+  <div class="dashboard">
+
+    <!-- GREETING -->
+    <div class="card greeting-card animate-in" style="--d:0s">
+      <div class="greeting-left">
+        <p class="eyebrow">Dashboard Harianmu</p>
+        <h1 id="greeting" class="greeting-text">Selamat Datang 👋</h1>
+        <div class="name-row">
+          <input type="text" id="customName" placeholder="Masukkan namamu..." />
+          <button class="btn-ghost" onclick="saveName()">Simpan →</button>
+        </div>
+        <div id="dateDisplay" class="date-text"></div>
+      </div>
+      <div class="greeting-right">
+        <div id="clock" class="clock">00:00:00</div>
+        <p class="clock-sub">Waktu Sekarang</p>
+      </div>
+    </div>
+
+    <div class="mid-grid">
+
+      <!-- TIMER -->
+      <div class="card timer-card animate-in" style="--d:0.1s">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Pomodoro</p>
+            <h2>Focus Timer</h2>
+          </div>
+          <div class="pomo-set">
+            <input type="number" id="pomodoroInput" value="25" min="1" max="60" />
+            <span>min</span>
+            <button class="btn-ghost sm" onclick="setPomodoro()">Set</button>
+          </div>
+        </div>
+        <div class="timer-wrap">
+          <svg class="timer-svg" viewBox="0 0 200 200">
+            <circle class="ring-track" cx="100" cy="100" r="88"/>
+            <circle class="ring-fill" id="timerRing" cx="100" cy="100" r="88"/>
+          </svg>
+          <div class="timer-center">
+            <div id="timerDisplay" class="timer-display">25:00</div>
+            <p class="timer-label">tersisa</p>
+          </div>
+        </div>
+        <div class="timer-btns">
+          <button onclick="startTimer()" class="tbtn green">▶ Start</button>
+          <button onclick="stopTimer()"  class="tbtn amber">⏸ Pause</button>
+          <button onclick="resetTimer()" class="tbtn gray">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- TASKS -->
+      <div class="card tasks-card animate-in" style="--d:0.2s">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Produktivitas</p>
+            <h2>To-Do List</h2>
+          </div>
+          <button class="btn-ghost sm" onclick="sortTasks()">A↑Z Sort</button>
+        </div>
+        <div class="input-row">
+          <input type="text" id="taskInput" placeholder="Tambah tugas baru..." />
+          <button class="btn-accent" onclick="addTask()">+</button>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+        <div id="taskEmpty" class="empty-state">✦ Tidak ada tugas. Santai dulu!</div>
+      </div>
+
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="card links-card animate-in" style="--d:0.3s">
+      <div class="card-header">
+        <div>
+          <p class="eyebrow">Favorit</p>
+          <h2>Quick Links</h2>
+        </div>
+      </div>
+      <div class="input-row">
+        <input type="text" id="linkName" placeholder="Nama link" />
+        <input type="text" id="linkURL"  placeholder="https://..." />
+        <button class="btn-accent" onclick="addLink()">Tambah</button>
+      </div>
+      <div id="linkList" class="link-list"></div>
+    </div>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
